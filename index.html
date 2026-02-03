@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine 💕</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffe6f0, #fff6fb);
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    transition: all 0.6s ease;
+  }
+
+  img.gif {
+    width: 200px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+  }
+
+  .buttons {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  button {
+    border: none;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  #yesBtn {
+    background: #ff00aa;
+    color: white;
+    margin-right: 10px;
+    transform-origin: center;
+  }
+
+  #noBtn {
+    background: #cccccc;
+    color: white;
+    position: absolute;
+  }
+
+  .hint {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 12px;
+  }
+
+  /* Page 2 animation */
+  .page2 {
+    animation: fadeZoom 0.8s ease forwards;
+  }
+
+  @keyframes fadeZoom {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="page1">
+  <!-- GIF à remplacer -->
+  <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="gif">
+
+  <h1>Rithusha will you be my Valentine 💕?</h1>
+
+  <div class="buttons" id="btnArea">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+
+  <div class="hint">( Essaye seulement d'appuyer sur no 👿 )</div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const btnArea = document.getElementById("btnArea");
+  let scale = 1;
+
+  function moveNoButton() {
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // YES bouton grossit
+    scale += 0.1;
+    yesBtn.style.transform = `scale(${scale})`;
+  }
+
+  noBtn.addEventListener("mouseover", moveNoButton);
+  noBtn.addEventListener("click", moveNoButton);
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div class="container page2">
+        <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="gif">
+        <h1 style="font-size:3.5rem;">SHE SAID YES 🥳💕</h1>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>
